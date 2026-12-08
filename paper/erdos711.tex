@@ -1,0 +1,678 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\linespread{1.06}
+\usepackage{amssymb}
+\usepackage{xurl}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\urlstyle{same}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\hP}{h_{\mathbb P}}
+\newcommand{\lF}{\lambda_F}
+\newcommand{\lP}{\lambda_{\mathbb P}}
+\newcommand{\lPs}{\lambda_{\mathbb P}^{*}}
+\newcommand{\lt}{\lambda_2'}
+
+\title{On a matching problem of Erd\H{o}s and Pomerance}
+\author{Lasu Shin}
+\email{lasushin@proton.me}
+\subjclass[2020]{11B25, 11N25, 05D15}
+\keywords{Erd\H{o}s problem 711, distinct multiples, Hall's theorem, arithmetic Kakeya}
+
+\begin{document}
+\begin{abstract}
+Let \(F(n)\) be the least \(H\) such that any \(H\) consecutive integers
+contain distinct multiples of \(1,\ldots,n\), and let \(\hP(n)\) be the
+analogue for the primes up to \(n\). We prove
+\(F(n)\ll n^{4/3}/(\log 2n)^{1/3}\) by elementary means, matching the bound of
+Chen and Korsky for \(\hP\), and show that a little-oh improvement at this
+scale for \(\hP\) is equivalent to one for \(F\). Using the Katz--Tao
+projection theorem, we show that the exponent \(4/3\) can be lowered for \(F\)
+if and only if it can be lowered for \(\hP\). For each fixed \(\xi<1/3\), we
+lower the exponent \(4/3\) for the all-moduli problem on intervals starting at
+\(0\le m\le\exp(n^{\xi})\). The conjectured bound \(n^{1+o(1)}\) holds for
+\(m\le\exp(n^{o(1)})\).
+For each fixed \(\varepsilon>0\), the bound \(n^{1+\varepsilon}\) holds for
+almost all starting points.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For \(n\ge1\) and \(m\in\mathbb Z\), let \(f(n,m)\) be the least integer such
+that the open interval \((m,m+f(n,m))\) contains distinct integers
+\(a_1,\ldots,a_n\) with \(k\mid a_k\) for all \(k\le n\). Let \(F(n)\) be the
+least \(H\) such that every \(H\) consecutive integers contain such
+\(a_1,\ldots,a_n\), so that \(F(n)=\max_mf(n,m)-1\). Let \(\hP(n)\) be the
+least \(H\) such that every \(H\) consecutive integers contain distinct
+multiples of all primes \(p\le n\). Clearly \(\hP(n)\le F(n)\).
+
+Erd\H{o}s and Pomerance \cite{erdos-pomerance} proved \(F(n)\ll n^{3/2}\) and
+conjectured \(F(n)=n^{1+o(1)}\). This is the open part of Erd\H{o}s
+Problem~711 \cite{erdos711}. The other part, that
+\(\max_m(f(n,m)-f(n,n))\to\infty\), was proved by van Doorn
+\cite[Theorem~1]{van-doorn}. Chen and Korsky
+\cite[Theorems~1.1--1.3]{chen-korsky} proved
+\[
+ F(n)\le n^{4/3}\exp\Bigl(O\Bigl(\frac{\log n}{\log\log n}\Bigr)\Bigr),
+ \qquad
+ \hP(n)\ll\frac{n^{4/3}}{(\log n)^{1/3}},
+\]
+and \(\hP(n)\ge n\exp((\tfrac12\log2-o(1))\log n/\log\log n)\).
+Our first result removes the gap between the two upper bounds.
+
+\begin{theorem}\label{thm:global}
+For all \(n\ge1\),
+\[
+ F(n)\ll\frac{n^{4/3}}{(\log 2n)^{1/3}}
+\]
+with an absolute constant. Moreover, as \(n\to\infty\),
+\(F(n)=o(n^{4/3}/(\log n)^{1/3})\) if and only if
+\(\hP(n)=o(n^{4/3}/(\log n)^{1/3})\).
+\end{theorem}
+
+Let \(\alpha=1.67513\ldots\) be the largest root of \(x^3-4x+2=0\), which is
+the Katz--Tao exponent \cite{katz-tao}, and put
+\begin{equation}\label{eq:lambda2}
+ \lt=\frac{\alpha}{2(1+\alpha)}=0.313093\ldots<\tfrac13 .
+\end{equation}
+The decimals are truncated. All statements use the exact value
+\eqref{eq:lambda2}.
+
+\begin{theorem}\label{thm:starts}
+For each fixed \(\xi>0\), (a) and (b) hold uniformly for \(0\le m\le\exp(n^\xi)\).
+\begin{enumerate}
+\item[(a)] \(\displaystyle f(n,m)\le n^{1+\max(\lt,\,\xi)+o(1)}.\)
+\item[(b)] \(\displaystyle f(n,m)\le n^{1+g(\xi)+o(1)},\qquad
+ g(\xi)=\max_{\substack{r\in\mathbb Z\\r\ge1}}\min\Bigl(r\xi,\frac1{r+1}\Bigr)<\sqrt\xi.\)
+
+In particular \(f(n,m)\le n^{1+o(1)}\) uniformly for
+\(0\le m\le\exp(n^{o(1)})\).
+\item[(c)] For all \(\varepsilon,A>0\) and \(T\ge1\), we have
+\(f(n,m)\le n^{1+\varepsilon}\) for all but
+\(O_{\varepsilon,A}(Tn^{-A})\) of the integers \(1\le m\le T\).
+\end{enumerate}
+\end{theorem}
+
+Part~(a) beats the exponent \(4/3\) for every fixed \(\xi<1/3\). Since
+\(f(n,m)\) depends only on \(m\) modulo
+\(\operatorname{lcm}(1,\ldots,n)=e^{(1+o(1))n}\), the starts with
+\(\log m\le n^{1+o(1)}\) already represent all of them.
+
+For the last result let
+\[
+ \lF=\limsup_{n\to\infty}\frac{\log F(n)}{\log n}-1,\qquad
+ \lP=\limsup_{n\to\infty}\frac{\log\hP(n)}{\log n}-1 .
+\]
+A \emph{row} of length \(\ell\) is a set of \(\ell\) consecutive multiples of
+a positive integer. Let \(\lPs\) be the infimum of the \(\lambda>0\) for which
+there are \(c_0,\delta,P_0>0\) with the following property. Let \(P\ge P_0\),
+let \(L\) be an integer with \(P^\lambda\le L\le P/16\), let \(S\) be a
+nonempty set of primes in \((P,2P]\), and let \(I\) be an interval of integers
+of diameter less than \(4LP\) containing a row of \(L\) multiples of each
+\(p\in S\). If \(V\subseteq I\) contains all but at most \(c_0L\) points of
+each of these rows, then \(|V|\ge P^\delta|S|\). This is the prime problem
+with a small proportion of each row deleted. The property persists when
+\(\lambda\) increases.
+
+\begin{theorem}\label{thm:reduction}
+We have \(0\le\lP\le\lPs\le1/3\) and
+\[
+ \lP\le\lF\le\max\Bigl(\lt,\ \min\Bigl(\lPs,\ \frac1{4-3\lP}\Bigr)\Bigr).
+\]
+Consequently \(\lF<1/3\) if and only if \(\lP<1/3\). If
+\(\lPs\le\frac13-c\) with \(0<c\le\frac13-\lt=0.02024\ldots\), then
+\(\lF\le\frac13-c\).
+\end{theorem}
+
+Thus, in the stated range, a saving for prime rows with deletions transfers to
+\(F\) without loss. We do not know whether \(\lPs\le\lF\), and we do not improve \(4/3\) for
+\(\hP\).
+
+\subsection*{Overview of the proofs}
+By Hall's theorem, it suffices that the rows of any set \(D\) of moduli cover
+at least \(|D|\) points. The quotients \(z\) of the points \(x=dz\) in the row of
+\(d\) are consecutive integers, so wherever the interval lies, most of them have
+few divisors of any given type. Hence the moduli \(d=ap\) with \(p\) a large
+prime split into fibres over \(a\) with controlled overlap. Each
+fibre is a configuration of prime rows with a few points deleted. We bound
+its size by adapting the path argument of Chen and Korsky
+(Lemma~\ref{lem:rows}). For \(d=kp_1p_2\) with two large primes, we compare the
+fibrations over \(kp_1\) and \(kp_2\). A GCD sum provides a second overlap
+bound, and the comparison gives \eqref{eq:lambda2}.
+
+\section{Prime rows with deletions}
+
+\begin{lemma}\label{lem:rows}
+Let \(\alpha<\beta\le2\). There are \(\eta_\beta,\ell_\beta,c_\beta>0\) such
+that the following holds. Let \(S\) be a set of \(s\ge1\) primes in
+\((Q,2Q]\), and let \(I\) be an interval of integers of diameter less than
+\(Q^2\) containing a row of \(\ell\ge\ell_\beta\) multiples of each
+\(p\in S\). If \(V\subseteq I\) contains all but at most \(\eta_\beta\ell\)
+points of each row, then
+\[
+ |V|\ge c_\beta\,s\min\Bigl\{\ell,\ \Bigl(\frac{\ell^3}s\Bigr)^{1/2},\
+ \Bigl(\frac{\ell^3}s\Bigr)^{1/(1+\beta)}\Bigr\}.
+\]
+For \(\beta=2\) the proof is elementary and \(\eta_2=1/64\) is admissible.
+\end{lemma}
+
+If \(\ell^3\ge s\), the middle term can be omitted.
+
+\begin{proof}
+Let \(M=|V|\) and, for a prime \(p\),
+\(m_p(a)=|\{v\in V:v\equiv a\bmod p\}|\). We use a finite set \(\mathcal J\)
+of positive integers, depending only on \(\beta\) and chosen below. Put
+\(q=\max(\{2\}\cup\mathcal J)\), \(\eta_\beta=1/(16q^2)\) and
+\(\ell_\beta=8q\). We may assume \(M<s\ell/4\).
+
+\emph{Lower count.} Let \(b(u)\) be the number of rows through \(u\in V\).
+Then \(\Sigma=\sum_{u\in V}b(u)\ge\frac{63}{64}s\ell\), so \(\Sigma\ge2M\),
+and by Cauchy--Schwarz there are at least
+\(\Sigma^2/M-\Sigma\ge\Sigma^2/(2M)\ge s^2\ell^2/(4M)\) triples \((p,e,u)\)
+with \(p\ne e\) in \(S\) and \(u\in V\) on both rows. On the longer side of
+\(u\) in the row of \(e\) there are at least
+\(\lfloor(\ell-1)/(2q)\rfloor\ge\ell/(2q)-1\ge3\ell/(8q)\) nonzero multiples
+\(t\) of \(e\), all of one sign, for which \(u+jt\) lies in this row for all
+\(1\le j\le q\). A deleted point spoils at most \(|\mathcal J|\le q\) of them,
+so at least \(\ell/(4q)\) of these \(t\) satisfy \(u+jt\in V\) for all
+\(j\in\mathcal J\).
+The pair \((p,t)\) determines \((e,u)\). Indeed \(0<|t|<Q^2\), so \(e\) is the
+only prime of \(S\) dividing \(t\), and two common points of the rows of
+\(p\) and \(e\) would differ by a nonzero multiple of \(pe>Q^2\). Hence at
+least \(s^2\ell^3/(16qM)\) distinct pairs \((p,t)\) occur.
+
+\emph{Upper count.} Let \(N_p(c)\) be the number of these pairs with given
+\(p\) and \(t\equiv c\bmod p\). We claim that
+\begin{equation}\label{eq:projection}
+ N_p(c)\le C_\beta\sum_{j\in\mathcal J}m_p(jc)^\beta .
+\end{equation}
+Since \(p\mid u\), we have \(u+jt\equiv jc\bmod p\). For \(\beta=2\) take
+\(\mathcal J=\{1,2\}\). The pair \((u+t,u+2t)\) determines \(t\), so
+\(N_p(c)\le m_p(c)m_p(2c)\le m_p(c)^2+m_p(2c)^2\). For \(\beta<2\) we use the
+Katz--Tao theorem in the rational form of Chen and Korsky
+\cite[Proposition~A.2]{chen-korsky}. There is a finite set
+\(\mathcal R\subset\mathbb Q\cup\{\infty\}\) with \(-1\notin\mathcal R\) such
+that every finite \(G\subset\mathbb Z^2\) satisfies
+\(|\pi_{-1}(G)|\ll_\beta\max_{r\in\mathcal R}|\pi_r(G)|^\beta\), where
+\(\pi_r(x,y)=x+ry\) and \(\pi_\infty(x,y)=y\). Choose an integer \(D_0>0\)
+with \(D_0/(1+r)\in\mathbb Z\) for all finite \(r\in\mathcal R\), and then an
+integer \(J_0>0\) such that all \(j_r=J_0+D_0/(1+r)\) are positive. Put
+\(j_\infty=J_0\), \(\mathcal J=\{j_r:r\in\mathcal R\}\), and let \(G\) be the
+set of the \(N_p(c)\) points \((u+(J_0+D_0)t,\ u+J_0t)\). Then \(\pi_{-1}\)
+takes the distinct values \(D_0t\) on \(G\), while \(\pi_r=(1+r)(u+j_rt)\) and
+\(\pi_\infty=u+j_\infty t\). Thus \(|\pi_r(G)|\le m_p(j_rc)\), which proves
+\eqref{eq:projection}.
+
+The map \(c\mapsto jc\) modulo \(p\) is at most \(j\)-to-one. Summing
+\eqref{eq:projection} over \(c\) and \(p\) and using H\"older's inequality,
+we obtain
+\[
+ \frac{s^2\ell^3}M\ll_\beta\sum_{p\in S}\sum_{a\bmod p}m_p(a)^\beta
+ \le(sM)^{2-\beta}(sM+M^2)^{\beta-1}.
+\]
+Here \(\sum_{p,a}m_p(a)=sM\), and \(\sum_{p,a}m_p(a)^2\le sM+M^2\) because the
+difference of two distinct points of \(V\) is divisible by at most one prime
+of \(S\). If \(M\le s\), this gives \(M^2\gg_\beta s\ell^3\). If \(M>s\), it
+gives \(M^{1+\beta}\gg_\beta s^\beta\ell^3\).
+\end{proof}
+
+\section{Rows, quotients and fibres}\label{sec:setup}
+
+\subsection*{Bands, classes and blocks}
+The bands \((R_{i+1},R_i]\) with \(R_i=\lfloor n/2^i\rfloor\ge1\) partition
+\(\{1,\ldots,n\}\), and \(R_{i+1}=\lfloor R_i/2\rfloor\), so every \(d\) in
+the band of \(R=R_i\) satisfies \(R/2<d\le R\). Fix \(0<\lambda\le1/2\), a
+large parameter \(N\ge R\), and put \(y=\lceil N^\lambda\rceil\). Write
+uniquely
+\[
+ d=kp_1\cdots p_r,\qquad k\ \text{\(y\)-smooth},\qquad y<p_1\le\cdots\le p_r
+ \ \text{prime}.
+\]
+Then \(r\le1/\lambda\). The \emph{type} of \(d\) is \((r,K,P_1,\ldots,P_r)\),
+where \(k\in[K,2K)\) and \(p_i\in(P_i,2P_i]\) with \(K=2^j\) and \(P_i=2^{j_i}y\)
+for integers \(j,j_i\ge0\). Thus \(P_i\ge y\) and \(KP_1\cdots P_r\le R\), and
+there are \((\log N)^{O_\lambda(1)}\) types.
+
+We partition each band into classes, which are types or unions of types, and
+give each class a block \(J\) of \(R\ell\) consecutive integers, where
+\(\ell\ge y\) depends only on the class. The blocks are disjoint. Translation by
+multiples of \(\operatorname{lcm}(1,\ldots,n)\) preserves all divisibilities, so
+we may assume that blocks consist of positive integers. Every \(d\) in the
+class has a row \(dZ_d\subseteq J\), where \(Z_d\) is a set of \(\ell\)
+consecutive positive integers. For a nonempty subset \(D\) of the class let
+\(N_J(D)=\bigcup_{d\in D}(J\cap d\mathbb Z)\) and let \(U_D\subseteq N_J(D)\)
+be the union of these selected rows. If
+\begin{equation}\label{eq:hall}
+ |N_J(D)|\ge|D|\qquad\text{for every nonempty subset \(D\) of every class},
+\end{equation}
+then Hall's theorem gives a matching in each block, and together these match
+\(1,\ldots,n\). In particular, \(|U_D|\ge|D|\) suffices for \eqref{eq:hall}.
+
+\subsection*{Tests on quotients}
+Below, \(N^{o(1)}\) denotes a quantity that is \(O_\epsilon(N^\epsilon)\) for
+every \(\epsilon>0\), uniformly in \(R\), the class, \(D\), \(d\) and the
+position of \(J\). An integer \(e\ge1\) divides at most \(\ell/e+1\) elements
+of \(Z_d\). Hence, by Markov's inequality and the bounds of Chebyshev and
+Mertens, for each \(\eta>0\) there is \(C=C(\eta,\lambda)\) such that each of
+the following tests fails for at most \(\eta\ell/(1+1/\lambda)\) elements
+\(z\in Z_d\).
+\begin{itemize}
+\item[(S)] At most \(C\log\log N\) distinct primes \(p\le y\) divide \(z\).
+\item[(C)] For a given \(K=2^j\le y\), at most \(C(1+\log K)\) integers
+ \(e<2K\) divide \(z\).
+\item[(P)] For a given scale \(P=2^iy\le N\), at most \(C(1+P/\ell)/\log N\)
+ distinct primes \(p\in(P,2P]\) divide \(z\).
+\end{itemize}
+Indeed, the means are at most \(\sum_{p\le y}(1/p+1/\ell)\),
+\(\sum_{e<2K}(1/e+1/\ell)\ll1+\log K\) since \(K\le y\le\ell\), and
+\(\pi(2P)(1/P+1/\ell)\). For each class we impose (S) or (C), and (P) for some
+of its scales \(P_1,\ldots,P_r\). This is at most \(1+1/\lambda\) tests, so
+each row keeps at least \((1-\eta)\ell\) points, which we call
+\emph{retained}.
+
+\begin{lemma}\label{lem:divisors}
+Let \(x=dz\) be a retained point of the row of \(d\), and let
+\(x\le e^X\) with \(X\ge1\).
+\begin{enumerate}
+\item[(i)] Under \textup{(S)}, \(x\) has \(N^{o(1)}\) divisors \(k'\le N\)
+ that are \(y\)-smooth.
+\item[(ii)] Under \textup{(C)}, if \(k\in[K,2K)\), then \(x\) has
+ \(O(K^{1/4})\) divisors \(k'\in[K,2K)\) that are \(y\)-smooth.
+\item[(iii)] Under \textup{(P)}, at most
+ \(O\bigl(1+\min\{P/(\ell\log N),X\}\bigr)\) distinct primes in \((P,2P]\)
+ divide \(x\).
+\end{enumerate}
+The constants depend only on \(\eta\) and \(\lambda\).
+\end{lemma}
+
+\begin{proof}
+Let \(g=\gcd(k',d)\) and \(e=k'/g\). Then \(e\mid z\), because
+\(v_p(e)=\max\{v_p(k')-v_p(d),0\}\le v_p(z)\) for every prime \(p\). In (i)
+there are \(\tau(d)=N^{o(1)}\) choices of \(g\). The number \(e\le N\) is
+composed of at most \(C\log\log N\) primes with exponents at most
+\(\log_2N\), which leaves \(\exp(O((\log\log N)^2))\) choices. In (ii), \(g\)
+divides \(k\), so there are \(\tau(k)\ll K^{1/8}\) choices of \(g\) and at most
+\(C(1+\log K)\ll K^{1/8}\) choices of \(e<2K\). In (iii) the prime divides
+\(d\), which has at most \(1/\lambda\) prime factors above \(y\), or it divides
+\(z\le e^X\). For \(z\), test \textup{(P)} bounds the number of such primes by
+\(C(1+P/\ell)/\log N\), while \(z\le e^X\) with \(y\ge3\) bounds it by \(X\);
+combining both bounds and adding at most \(1/\lambda\) gives the claim.
+\end{proof}
+
+These bounds count all such divisors of \(x\), whether or not \(x\) is retained
+in their rows.
+
+\subsection*{Direct count}
+Suppose each retained point is divisible by at most \(B\) elements of \(D\).
+Counting retained incidences gives \(|U_D|\ge(1-\eta)\ell|D|/B\). If \(D\) has
+one type and \(\ell=y\), then under (S) and (P) for all scales of the type,
+Lemma~\ref{lem:divisors} gives
+\begin{equation}\label{eq:mult}
+ B\le N^{o(1)}\prod_{i=1}^r\min\Bigl\{\frac{P_i}y,X\Bigr\}
+ \le N^{o(1)}\min\Bigl\{X^r,\frac N{y^r}\Bigr\},
+\end{equation}
+where \(e^X\ge\max J\) and \(X\ge1\). Repeated primes only lower the count.
+
+\subsection*{Fibres}
+Let \(r\in\{1,2\}\) and choose one of the slots \(p_1,\ldots,p_r\) to be
+\emph{free}, with scale \(P_f\). Write \(d=ap\) with \(p\) the prime in the
+free slot. Let \(S_a\) be the set of \(p\) arising in this way from the ordered
+factorizations of the \(d\in D\) with given \(a\), and let \(s_a=|S_a|\), so
+\(\sum_as_a=|D|\) also when \(P_1=P_2\) or \(p_1=p_2\). Let \(V_a\) be the set
+of retained points of the rows of \(ap\), \(p\in S_a\). Division by \(a\) maps
+these rows to rows of \(\ell\) multiples of the primes \(p\in S_a\) in an
+interval of integers. As \(R/2<ap\le2aP_f\), its diameter is less than
+\begin{equation}\label{eq:diameter}
+ R\ell/a<4\ell P_f .
+\end{equation}
+So for \(P_f\ge4\ell\) and \(\eta\le\eta_\beta\), Lemma~\ref{lem:rows} bounds
+\(|V_a|\) from below with \(Q=P_f\) and \(s=s_a\). If each point lies in at
+most \(B\) of the sets \(V_a\), then \(|U_D|\ge B^{-1}\sum_a|V_a|\).
+
+\section{Proof of Theorem~\ref{thm:global}}
+
+Here \(\beta=2\), \(\eta=1/64\), \(\lambda=3/10\), and \(N=R\) in the band of
+\(R\). Write \(W=\log R\) and \(y=\lceil R^{3/10}\rceil\). As \(y^4>R\), we have
+\(r\le3\). With \(\eta\) fixed, we take the constants from
+Lemmas~\ref{lem:rows} and~\ref{lem:divisors}, then choose \(A\) large and
+\(R_0\) sufficiently large in terms of these choices. We assume \(R\ge R_0\)
+unless stated otherwise. We verify \eqref{eq:hall} and sum the row lengths.
+
+\subsection*{Classes with a power to spare}
+The types with \(r=0\), with \(r=3\), and with \(r\in\{1,2\}\) and \(K>y\) are
+classes with \(\ell=y\). For \(r=0\), \eqref{eq:mult} gives \(B\le R^{o(1)}\).
+For \(r=3\), and for \(r=2\) with \(P_1P_2\le R/K<R/y\), it gives
+\(B\le R^{1+o(1)}/y^3\le R^{1/10+o(1)}\). In these cases \(\ell/B\) is a
+positive power of \(R\), and the direct count suffices. The same holds for
+\(r=1\) and \(P_1\le4y\). For \(r=1\) and \(P_1>4y\) take the fibres over \(k\)
+under (S). Here \(s_k\le P_1\le R/y\), so \(y^3/s_k\ge R^{1/5}\), and
+Lemma~\ref{lem:rows} gives \(|V_k|\gg R^{1/15}s_k\), while the overlap is
+\(R^{o(1)}\) by Lemma~\ref{lem:divisors}(i). These \(W^{O(1)}\) classes
+contribute \(yW^{O(1)}=O(R^{1/3}/W)\) to the sum of the \(\ell\)'s.
+
+\subsection*{One large prime and small smooth part}
+For each \(K\le y\), all \(d=kp_1\) with \(k\in[K,2K)\) form one class, with
+\begin{equation}\label{eq:ellK}
+ \ell=\Bigl\lceil A\bigl(y+K^{-1/12}(R/W)^{1/3}\bigr)\Bigr\rceil .
+\end{equation}
+Impose (C) and take fibres over \(k\). The primes of \(S_k\) lie in
+\((Q,2Q]\) with \(Q=R/(2k)\gg R^{7/10}\). The divided interval has diameter
+less than \(R\ell/k=2Q\ell<Q^2\), as \(\ell\ll_AR^{1/3}\). Since
+\(\log(R/k)\gg W\), we have \(s_k\ll R/(KW)\), and therefore
+\(\ell/s_k^{1/3}\gg AK^{-1/12}K^{1/3}=AK^{1/4}\). So \(\ell^3\ge s_k\) for large \(A\), and Lemma~\ref{lem:rows} gives
+\(|V_k|\gg AK^{1/4}s_k\). By Lemma~\ref{lem:divisors}(ii) the overlap is
+\(O(K^{1/4})\), and \eqref{eq:hall} follows for large \(A\). The sum of
+\eqref{eq:ellK} over \(K\) is \(O_A(yW+(R/W)^{1/3})=O_A((R/W)^{1/3})\).
+
+\subsection*{Two large primes and small smooth part}
+Each type with \(r=2\) and \(K\le y\) is a class, with
+\begin{equation}\label{eq:elltwo}
+ \ell=\Bigl\lceil A\Bigl(y+
+ \frac{(K^{1/4}P_1P_2^{1/3})^{1/2}}{W^{2/3}}\Bigr)\Bigr\rceil .
+\end{equation}
+If \(P_2\le4\ell\), impose (S) and (P) for both scales. Each retained point is
+divisible by \(R^{o(1)}\) elements of \(D\), and \(\ell\ge y\) suffices.
+
+Let \(P_2>4\ell\). Impose (C) and (P) for \(P_1\), and take fibres over
+\(a=kp_1\). Since \(s_a\ll P_2/W\) and \(\ell^3\ge y^3\ge R/y\ge P_2\ge s_a\),
+Lemma~\ref{lem:rows} gives \(|V_a|\gg s_a\ell(W/P_2)^{1/3}\).
+Compare this gain per modulus with the overlap bound
+\(O(K^{1/4}(1+P_1/(\ell W)))\) from Lemma~\ref{lem:divisors}.
+For the first term, \(P_2\le R/(Ky)\) gives
+\(K^{1/4}(P_2/W)^{1/3}\le(R/y)^{1/3}\le R^{7/30}=o(y)\).
+For the second, \eqref{eq:elltwo} gives \(\ell^2\ge A^2K^{1/4}P_1P_2^{1/3}W^{-4/3}\),
+or \(\ell(W/P_2)^{1/3}\ge A^2K^{1/4}P_1/(\ell W)\).
+Hence \eqref{eq:hall} holds for large \(A\). To sum \eqref{eq:elltwo}, use
+\[
+ \sum_{\substack{P_1\le P_2\\P_1P_2\le R/K}}P_1^{1/2}P_2^{1/6}
+ \ll\Bigl(\frac RK\Bigr)^{1/6}\sum_{P_1\le(R/K)^{1/2}}P_1^{1/3}
+ \ll\Bigl(\frac RK\Bigr)^{1/3}
+\]
+and \(\sum_KK^{1/8-1/3}<\infty\). The total is
+\(O_A(yW^3+R^{1/3}W^{-2/3})=O_A(R^{1/3}W^{-2/3})\), which is of lower order than
+the contribution of one large prime.
+
+\subsection*{Summation over bands}
+For \(R\ge R_0\), the blocks of the band of \(R\) have total length
+\(O(R^{4/3}/W^{1/3})\). If \(R<R_0\), give each modulus its own block of
+\(R\) integers, at a cost of \(O(1)\). Since \(R_i\le2^{-i}n\), the bands with
+\(R_i\ge\sqrt n\) contribute \(O(n^{4/3}/(\log2n)^{1/3})\) and the others
+\(O(n^{2/3})\). This proves the first claim.
+
+\subsection*{The little-oh equivalence}
+Since \(\hP\le F\), it suffices to assume \(\hP(x)=o(x^{4/3}/(\log x)^{1/3})\)
+and bound \(F\). Fix a power of two \(K_0\) and take \(R\) large enough that
+\(K_0\le y\). Replace the classes with \(r=1\) and \(K<K_0\) by one class for
+each \(k<K_0\), consisting of the \(d=kp_1\) in the band. Its block of
+\(k\hP(\lfloor R/k\rfloor)\) integers contains exactly \(\hP(\lfloor R/k\rfloor)\)
+multiples of \(k\). Dividing them by \(k\) gives consecutive integers
+containing distinct multiples of all primes \(p\le R/k\). This matches the
+class in its block, so Hall's condition holds. For fixed \(K_0\) the total length is
+\(\sum_{k<K_0}k\cdot o((R/k)^{4/3}/W^{1/3})=o(R^{4/3}/W^{1/3})\). By
+\eqref{eq:ellK} the classes with \(r=1\) and \(K_0\le K\le y\) cost
+\(O(R^{4/3}W^{-1/3}\sum_{K\ge K_0}K^{-1/12})+O(RyW)\), with constants independent
+of \(K_0\), and all others cost \(O(R^{4/3}W^{-2/3})\). Letting
+\(R\to\infty\) and then \(K_0\to\infty\), the total for the band is
+\(o(R^{4/3}/W^{1/3})\), and summation over the bands preserves this. \qed
+
+\section{Moduli without exactly one large prime}
+
+From now on \(N=n\) and \(\ell=y=L:=\lceil n^\lambda\rceil\) with
+\(0<\lambda\le1/2\) fixed, and each type in each band is a class. The
+\((\log n)^{O_\lambda(1)}\) blocks have total length \(n^{1+\lambda+o(1)}\).
+
+\begin{proposition}\label{prop:composite}
+Let \(\lt<\lambda\le1/2\). For \(n\ge n_0(\lambda)\), every nonempty set \(D\)
+of one type with \(r\ne1\) satisfies \(|U_D|\ge|D|\), for every position of the
+block.
+\end{proposition}
+
+\begin{proof}
+Choose \(\beta\in(\alpha,2)\) with \(\lambda>\beta/(2(1+\beta))\), and put
+\(q=1+\beta\). As \(\beta>5/3\), we have \(\lambda>5/16\). Impose (S) and (P) for
+all scales of the type, with \(\eta=\eta_\beta\). By \eqref{eq:mult},
+\(B\le n^{o(1)}\) if \(r=0\), and \(B\le n^{1-3\lambda+o(1)}\) if \(r\ge3\). Both
+are smaller than \(L\) by a power of \(n\), since \(\lambda>1/4\).
+
+Let \(r=2\). If \(P_2\le4L\), then \(B\le n^{o(1)}\) again. Let \(P_2>4L\). For
+every fibration \(s_a\le P_f\le n/L\), so \(L^3/s_a\ge n^{4\lambda-1}\) and the
+middle term in Lemma~\ref{lem:rows} can be omitted. If \(P_1\le4L\), take fibres
+over \(a=kp_1\). Their overlap is \(n^{o(1)}\) by Lemma~\ref{lem:divisors}, while
+\(|V_a|\gg s_a\min\{L,n^{(4\lambda-1)/q}\}\), and we are done.
+
+Let \(P_1>4L\), so either fibration is available. Write \(P_h,P_f\) for the held
+and free prime scales, so \(a=kp_h\in[KP_h,4KP_h)\). Group the fibres by dyadic
+ranges of \(s_a\). Some group, with \(\sigma\le s_a<2\sigma\), contains at least
+\(|D|/(2\log n)\) moduli. Let \(G\) be its set of \(a\), \(\mathcal N=|G|\), and
+\(U'=\bigcup_{a\in G}V_a\). Then \(\mathcal N\sigma\gg|D|/\log n\) and
+\(|V_a|\gg\sigma\Phi\) with \(\Phi=\min\{L,(L^3/\sigma)^{1/q}\}\).
+Put \(\omega(x)=|\{a\in G:a\mid x\}|\).
+
+\emph{First moment.} By Lemma~\ref{lem:divisors},
+\(\omega(x)\le n^{o(1)}P_h/L\) on \(U'\), so
+\begin{equation}\label{eq:B1}
+ |U_D|\ge n^{-o(1)}\,|D|\,\Phi L/P_h .
+\end{equation}
+
+\emph{Second moment.} Since \(R<4aP_f<16KP_hP_f\) and
+\(\sum_{a'\le Y}\gcd(a,a')\le Y\sum_{d\mid a}\varphi(d)/d\le Y\tau(a)\) for
+\(Y=4KP_h\),
+\begin{align*}
+ \sum_{x\in J}\omega(x)^2
+ &\le\sum_{a,a'\in G}\Bigl(\frac{LR}{\operatorname{lcm}(a,a')}+1\Bigr)
+ \le\frac{LR}{(KP_h)^2}\sum_{a\in G}\sum_{a'\le Y}\gcd(a,a')+\mathcal N^2\\
+ &\le n^{o(1)}\bigl(LP_f\,\mathcal N+\mathcal N^2\bigr).
+\end{align*}
+As \(\sum_{a\in G}|V_a|\le\sum_{x\in U'}\omega(x)\), Cauchy--Schwarz gives
+\begin{equation}\label{eq:B2}
+ |U_D|\ge\frac{(\sum_{a\in G}|V_a|)^2}{\sum_{x\in J}\omega(x)^2}
+ \ge n^{-o(1)}\,|D|\,\frac{\sigma\Phi^2}{LP_f+\mathcal N}.
+\end{equation}
+
+Suppose the proposition fails for such types for arbitrarily large \(n\).
+Pass to a sequence \(n\to\infty\) along which all the base-\(n\) exponents
+converge, and write
+\(K=n^{\kappa+o(1)}\), \(P_1=n^{x_1+o(1)}\), \(P_2=n^{x_2+o(1)}\) and, in each fibration, \(\sigma=n^{\mu+o(1)}\) and \(\mathcal N=n^{\nu+o(1)}\).
+The two fibrations may have unrelated \(\mu,\nu\). Let \((h,f)\) be the
+exponents of \((P_h,P_f)\), which is \((x_1,x_2)\) or \((x_2,x_1)\). Then
+\(\lambda\le x_1\le x_2\), \(\kappa+x_1+x_2\le1\), \(\mu\le f\), and
+\(\nu\le\kappa+h\le1-f\). By \eqref{eq:B1} and \eqref{eq:B2}, failure implies
+\begin{equation}\label{eq:fail}
+ \phi\le h-\lambda,\qquad \mu+2\phi\le\max(\lambda+f,\nu),\qquad
+ \phi:=\min\Bigl\{\lambda,\frac{3\lambda-\mu}q\Bigr\}.
+\end{equation}
+
+To bound the prime exponents, take \((h,f)=(x_1,x_2)\). As \(x_1\le1/2<2\lambda\),
+we have \(\phi\le x_1-\lambda<\lambda\). Thus \(\phi=(3\lambda-\mu)/q\) and
+\((4+\beta)\lambda\le\mu+qx_1\le x_2+qx_1\le1+\beta x_1\).
+Thus \(x_1\ge\lambda+(4\lambda-1)/\beta>\frac5{16}+\frac18=\frac7{16}\), so
+\(\frac7{16}<x_1\le x_2<\frac9{16}\). For either fibration, \(h<\frac9{16}<2\lambda\)
+again gives \(\phi=(3\lambda-\mu)/q\), and \(\nu\le1-f<\frac9{16}<\lambda+f\) fixes
+the maximum in \eqref{eq:fail} at \(\lambda+f\). Thus
+\[
+ \mu\ge(4+\beta)\lambda-qh,\qquad
+ (\beta-1)\mu\le qf+(\beta-5)\lambda .
+\]
+Eliminating \(\mu\) and using \((\beta-1)(\beta+4)-(\beta-5)=q^2\), we get
+\(q\lambda\le f+(\beta-1)h\). Adding this inequality for the two fibrations
+gives \(2q\lambda\le\beta(x_1+x_2)\le\beta\), contradicting \(\lambda>\beta/(2q)\).
+\end{proof}
+
+The bounds \eqref{eq:B1} and \eqref{eq:B2} alone give nothing smaller than
+\(\lt\): at
+\(\lambda=\beta/(2q)\), all inequalities in \eqref{eq:fail} are equalities for
+both fibrations when \(\kappa=0\), \(x_1=x_2=\nu=\frac12\) and
+\(\mu=(2\beta-1)/(2q)\). With \(\beta=2\) the threshold would be \(1/3\), so
+the Katz--Tao theorem is needed here.
+
+\section{Proofs of Theorems~\ref{thm:starts} and~\ref{thm:reduction}}
+
+\subsection*{Theorem~\ref{thm:starts}(a), (b)}
+Let \(0\le m\le\exp(n^\xi)\). For each fixed \(\lambda\le1/2\), the blocks
+have total length \(H=n^{1+\lambda+o(1)}\) and fit inside \((m,m+H]\), yielding
+\(f(n,m)\le H+1\) once \eqref{eq:hall} holds. All block elements are positive
+integers, and we can take \(X=n^{\xi+o(1)}\) in \eqref{eq:mult}. It suffices to
+prove \eqref{eq:hall} for \(n\) large and each fixed \(\lambda\le1/2\)
+exceeding the claimed exponent, whenever that exponent is less than \(1/2\).
+
+(a) If \(\xi\ge1/3\), use Theorem~\ref{thm:global}. Let \(\xi<1/3\) and
+\(\max(\lt,\xi)<\lambda\le1/2\). Types with \(r\ne1\) are covered by
+Proposition~\ref{prop:composite}. For \(r=1\), \eqref{eq:mult} gives
+\(B\le n^{\xi+o(1)}\), and the direct count suffices.
+
+(b) If \(\xi\ge1/2\), then \(g(\xi)=1/2\), and we use
+Theorem~\ref{thm:global}. Let \(\xi<1/2\). Then \(g(\xi)<1/2\), and we fix
+\(g(\xi)<\lambda\le1/2\). For each \(1\le r\le1/\lambda\), either
+\(r\xi<\lambda\) or \(1/(r+1)<\lambda\), that is, \(1-r\lambda<\lambda\). So
+\eqref{eq:mult} gives \(B\le Ln^{-\epsilon}\) for some
+\(\epsilon=\epsilon(\lambda,\xi)>0\), and for \(r=0\) it gives
+\(B\le n^{o(1)}\). The direct count proves \eqref{eq:hall}. The maximum
+defining \(g\) is attained, and if both \(r\xi\ge\sqrt\xi\) and
+\(1/(r+1)\ge\sqrt\xi\), then \(r\ge\xi^{-1/2}\ge r+1\), which is absurd. So
+\(g(\xi)<\sqrt\xi\). If \(m\le\exp(n^{o(1)})\), every fixed \(\xi>0\) is
+eventually admissible, and we let \(\xi\to0\). \qed
+
+\subsection*{Theorem~\ref{thm:starts}(c)}
+We may assume \(\varepsilon\le1\) and \(n\) large in terms of \(\varepsilon\) and
+\(A\). Let \(\tau_n(x)=|\{d\le n:d\mid x\}|\), \(L=\lceil n^{\varepsilon/2}\rceil\)
+and \(H=2Ln\). Give the band of \(R\) a single block of \(LR\) integers; these
+blocks fit into \((m,m+H]\). If \(\tau_n(x)\le n^{\varepsilon/4}\) for all
+\(x\in(m,m+H]\), then any \(D\) in a band has
+\(|U_D|\ge L|D|/n^{\varepsilon/4}\ge|D|\), so
+\(f(n,m)\le H+1\le n^{1+\varepsilon}\). If \(T\le n^2\), then \(x\le n^4\), and
+the divisor bound gives this for every \(m\le T\). Let \(T>n^2\). Then
+\(H\le T\), so only \(x\le2T\) occur. For an integer \(j\ge1\),
+\[
+ \sum_{1\le x\le2T}\tau_n(x)^j
+ =\sum_{d_1,\ldots,d_j\le n}
+ \Bigl\lfloor\frac{2T}{\operatorname{lcm}(d_1,\ldots,d_j)}\Bigr\rfloor
+ \le2T\sum_{d_1,\ldots,d_j\le n}\frac1{\operatorname{lcm}(d_1,\ldots,d_j)} .
+\]
+There are \((a+1)^j-a^j\) tuples in \(\mathbb Z_{\ge0}^j\) with maximum
+\(a\ge1\). So the last sum is at most
+\[
+ \prod_{p\le n}\Bigl(1+\sum_{a\ge1}\frac{(a+1)^j-a^j}{p^a}\Bigr)
+ =\prod_{p\le n}\Bigl(1+\frac{2^j-1}p+O_j(p^{-2})\Bigr)
+ \ll_j(\log n)^{2^j-1}
+\]
+by Mertens' theorem. By Markov's inequality,
+\(O_j(Tn^{-\varepsilon j/4}(\log n)^{2^j-1})\) integers \(x\le2T\) have
+\(\tau_n(x)>n^{\varepsilon/4}\). Each of them lies in \((m,m+H]\) for at most
+\(H\ll n^{1+\varepsilon/2}\) values of \(m\). Taking
+\(j>4(A+1+\varepsilon/2)/\varepsilon\), we obtain \(O(Tn^{-A})\) exceptions.
+\qed
+
+\subsection*{Theorem~\ref{thm:reduction}: comparison of the prime exponents}
+A prime in \((n/2,n]\) forces \(\hP(n)\ge n/2\) for \(n\ge2\), so \(\lP\ge0\).
+
+To see \(\lPs\le1/3\), let \(\delta'>0\) and \(L\ge P^{1/3+\delta'}\) in the
+definition of \(\lPs\), and take \(c_0=1/64\). Since \(4LP\le P^2/4\), \(|S|\le P\)
+and \(L^3/|S|\ge P^{3\delta'}\), Lemma~\ref{lem:rows} with \(\beta=2\) gives
+\(|V|\gg P^{\delta'}|S|\) when \(\delta'\) is small, hence
+\(|V|\ge P^{\delta'/2}|S|\) for large \(P\).
+
+To see \(\lP\le\lPs\), let \(\lPs<t<1\) and \(L=\lceil n^t\rceil\), with \(n\)
+large. For each \(P=2^i\) with \(16L\le P\le n\), give the primes \(p\le n\) in
+\((P,2P]\) a block of \(2LP\) consecutive integers. It contains a row of \(L\)
+multiples of each of them, its diameter is less than \(4LP\), and
+\(P^t\le L\le P/16\). The defining property at \(t\), applied with \(V\) the union
+of the rows of any nonempty subset, gives Hall's condition. The remaining primes
+are at most \(32L\), and we give each such \(p\) its own block of \(p\) integers. The
+total length is \(O(nL+L^2)=O(n^{1+t})\), so \(\lP\le t\).
+
+\subsection*{Theorem~\ref{thm:reduction}: the bounds for all moduli}
+The lower bound \(\lP\le\lF\) is clear. Let \(\lambda\le1/2\) exceed the
+claimed upper bound for \(\lF\), which is at most \(1/3\). We prove
+\eqref{eq:hall} for large \(n\). By Proposition~\ref{prop:composite} only the
+types with \(r=1\) remain. Let \(d=kp\) with \(k\in[K,2K)\) and \(p\in(P,2P]\).
+If \(P\le16L\), then \(B\le n^{o(1)}\) by \eqref{eq:mult}, and the direct count
+suffices. Let \(P>16L\). By \eqref{eq:diameter}, division by \(k\) maps the
+rows of the fibre over \(k\) into an interval of diameter less than
+\(4LP<P^2/4\). Under (S) the fibres \(V_k\) have overlap \(n^{o(1)}\).
+
+\emph{Case \(\lambda>\lPs\).} Fix \(t\) with \(\lPs<t<\lambda\) and the
+corresponding \(c_0,\delta\), and impose (S) with \(\eta=c_0\). Since
+\(P>16n^\lambda\), \(P\) is large, and \(P^t\le n^t\le L<P/16\). So the defining
+property of \(\lPs\) applies to each nonempty fibre and gives
+\(|V_k|\ge P^\delta|S_k|\). Hence
+\(|U_D|\ge n^{-o(1)}P^\delta\sum_k|S_k|\ge n^{\lambda\delta-o(1)}|D|\).
+
+\emph{Case \(\lambda>1/(4-3\lP)\).} Write \(K=n^\kappa\), so \(P\le n^{1-\kappa}\),
+and put \(\kappa_0=(1-3\lP)/(4-3\lP)\ge0\). Then
+\begin{equation}\label{eq:cross}
+ \frac{1-\kappa_0}3=\kappa_0+(1-\kappa_0)\lP=\frac1{4-3\lP}<\lambda .
+\end{equation}
+If \(\kappa\ge\kappa_0\), impose (S) with \(\eta=1/64\). Since
+\(|S_k|\le P\le n^{1-\kappa}\), \eqref{eq:cross} shows that \(L^3/|S_k|\) is at
+least a fixed positive power of \(n\). Lemma~\ref{lem:rows} with \(\beta=2\)
+then gives such a gain in each fibre, which absorbs the overlap.
+
+If \(\kappa<\kappa_0\), choose \(k\) with \(|S_k|\ge|D|/K\). As \(R>kP\), the
+multiples of \(k\) in \(J\), divided by \(k\), form an interval of at least
+\(LP-1\) consecutive integers. Cut it into \(\lfloor(LP-1)/\hP(2P)\rfloor\)
+disjoint intervals of \(\hP(2P)\) integers. Each of them contains distinct
+multiples of all \(p\in S_k\). Since \(\hP(2P)\le P^{1+\lP}n^{o(1)}\) and
+\(\lP\ge0\), we have
+\(LP/(K\hP(2P))\ge n^{\lambda-\kappa-(1-\kappa)\lP-o(1)}\), which by \eqref{eq:cross} is at least a fixed positive power of \(n\). In
+particular the number of intervals is at least \(K\) for large \(n\), and
+they yield \(|N_J(D)|\ge K|S_k|\ge|D|\), giving \eqref{eq:hall}.
+
+This proves the upper bound. If \(\lP<1/3\), then \(1/(4-3\lP)<1/3\), and
+\(\lt<1/3\), so \(\lF<1/3\). The converse is \(\lP\le\lF\). The final claim
+follows from \(\lF\le\max(\lt,\lPs)\). \qed
+
+\section{Formalization}
+
+The file \texttt{lean/Erdos711.lean} contains Lean~4 (v4.36.0, with Mathlib)
+proofs of four finite ingredients. The theorem
+\texttt{prime\_row\_deletion\_bound} is Lemma~\ref{lem:rows} for \(\beta=2\) and
+\(\ell\ge32\), with explicit constants. The others are the bound \(\ell/e+1\) for
+the number of multiples of \(e\) among \(\ell\) consecutive integers
+(\texttt{quotient\_interval\_divisibility\_mean}), the union bound for fibres of
+bounded overlap (\texttt{fibre\_overlap\_union\_bound}), and the passage from
+Hall's condition in disjoint blocks to a matching of \(1,\ldots,n\)
+(\texttt{disjoint\_block\_hall\_matching}).
+The case \(\beta<2\) of Lemma~\ref{lem:rows}, Lemma~\ref{lem:divisors},
+Proposition~\ref{prop:composite}, the asymptotic estimates, and
+Theorems~\ref{thm:global}--\ref{thm:reduction} themselves are not formalized.
+
+\section*{Acknowledgments}
+AI tools (OpenAI Codex and Anthropic Claude) were used in exploring the
+proofs, writing the Lean~4 formalization, and preparing the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{erdos711}
+T.~F.~Bloom (ed.), \emph{Erd\H{o}s Problems, Problem 711}.
+\url{https://www.erdosproblems.com/711}.
+
+\bibitem{chen-korsky}
+K.~Chen and S.~Korsky, \emph{Improved bounds for distinct multiples in
+intervals}, preprint (2026).
+\href{https://arxiv.org/abs/2607.26450v2}{arXiv:2607.26450v2}.
+
+\bibitem{erdos-pomerance}
+P.~Erd\H{o}s and C.~Pomerance, \emph{Matching the natural numbers up to \(n\)
+with distinct multiples in another interval}, Indag. Math. \textbf{42}
+(1980), 147--161.
+\href{https://doi.org/10.1016/1385-7258(80)90018-9}{doi:10.1016/1385-7258(80)90018-9}.
+
+\bibitem{katz-tao}
+N.~H.~Katz and T.~Tao, \emph{New bounds for Kakeya problems}, J. Anal. Math.
+\textbf{87} (2002), 231--263.
+\href{https://arxiv.org/abs/math/0102135}{arXiv:math/0102135}.
+
+\bibitem{van-doorn}
+W.~van Doorn, \emph{On the length of an interval that contains distinct
+multiples of the first \(n\) positive integers}, Integers \textbf{26}
+(2026), A7. \href{https://doi.org/10.5281/zenodo.18154085}{doi:10.5281/zenodo.18154085}.
+
+\end{thebibliography}
+\end{document}
