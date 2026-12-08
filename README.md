@@ -23,27 +23,29 @@ For integers $n \ge 1$ and $m \in \mathbb Z$, let $f(n,m)$ be the least integer 
 
 ## Lean verification
 
-[Lean source](lean/Erdos711.lean) · [Pinned toolchain](lean/lean-toolchain)
+[Lean source (`Erdos711.lean`)](lean/Erdos711.lean) · [Katz–Tao formalization (`KatzTao.lean`)](lean/KatzTao.lean) · [Pinned toolchain](lean/lean-toolchain)
 
-Lean 4 v4.36.0 formalizes four finite ingredients used in the proof of Theorem 1:
+Lean 4 v4.36.0 formalizes four finite ingredients used in the proof of Theorem 1 (`lean/Erdos711.lean`) together with the full rational finite-slope Katz–Tao theorem (`lean/KatzTao.lean`):
 
 - `prime_row_deletion_bound`: Lemma 2.1 at $\beta = 2$ and $\ell \ge 32$ with at most $\ell/64$ deletions per row, giving $s\ell \le 4|V|$, or ($|V| \le s$ and $s\ell^3 \le 64|V|^2$), or ($|V| > s$ and $s^2\ell^3 \le 64|V|^3$).
 - `quotient_interval_divisibility_mean`: for $e \ge 1$, the cleared-denominator bound $e \cdot |\{z \in Z : e \mid z\}| \le \ell + e$ on an interval of $\ell$ consecutive integers.
 - `fibre_overlap_union_bound`: the fibre union bound $B |\bigcup_a V_a| \ge \sum_a |V_a|$ under overlap at most $B$.
 - `disjoint_block_hall_matching`: passage from Hall's condition on disjoint blocks to a simultaneous injective matching of $1, \ldots, n$.
+- `KatzTao.katz_tao`: for every $\alpha > 1$ with $\alpha^3 - 4\alpha + 2 = 0$ and every $\beta > \alpha$, there exists a nonempty finite set of rational slopes $R \subset (\mathbb Q \cup \{\infty\}) \setminus \{-1\}$ such that $|\pi_{-1}(G)| \le (\max_{r \in R} |\pi_r(G)|)^\beta$ for every finite $G \subset \mathbb Z^2$ (exact constant $1$, via finite Shannon entropy and a telescoping potential).
+- `KatzTao.four_slope` / `KatzTao.four_slope_inj`: elementary counting proof of $|\pi_{-1}(G)|^4 \le N^7$ ($\beta = 7/4$, slopes $\{0, 1, 2, \infty\}$, constant $1$).
 
 The following are outside the formalization:
 
-- The case $\beta < 2$ (Katz–Tao finite-slope projections), the smooth-divisor and prime-scale Markov bounds, the double-fibering composite bound (Proposition 5.1), the asymptotic estimates, and Theorems 1–3 themselves.
+- The deduction of Lemma 2.1 for $\beta < 2$ from `KatzTao.katz_tao`, the smooth-divisor and prime-scale Markov bounds, the double-fibering composite bound (Proposition 5.1), the asymptotic estimates, and Theorems 1–3 themselves.
 
-The formalization has zero `sorry` and uses only `propext`, `Classical.choice`, and `Quot.sound`.
+Both Lean files have zero `sorry` and use only `propext`, `Classical.choice`, and `Quot.sound`.
 
 With [Elan](https://github.com/leanprover/elan) installed, run the following from the repository root:
 
 ```sh
 cd lean
 lake exe cache get
-lake build Erdos711
+lake build Erdos711 KatzTao
 lake env lean Erdos711.lean
 ```
 

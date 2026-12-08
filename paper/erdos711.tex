@@ -638,7 +638,15 @@ the number of multiples of \(e\) among \(\ell\) consecutive integers
 bounded overlap (\texttt{fibre\_overlap\_union\_bound}), and the passage from
 Hall's condition in disjoint blocks to a matching of \(1,\ldots,n\)
 (\texttt{disjoint\_block\_hall\_matching}).
-The case \(\beta<2\) of Lemma~\ref{lem:rows}, Lemma~\ref{lem:divisors},
+The companion file \texttt{lean/KatzTao.lean} formalizes the rational
+finite-slope sum--difference input used in Lemma~\ref{lem:rows} for
+\(\beta<2\): \texttt{KatzTao.katz\_tao} proves that for every \(\beta>\alpha\)
+there is a finite set \(R\subset(\mathbb Q\cup\{\infty\})\setminus\{-1\}\) with
+\(|\pi_{-1}(G)|\le(\max_{r\in R}|\pi_r(G)|)^\beta\) for all finite
+\(G\subset\mathbb Z^2\) (with constant~\(1\), via finite Shannon entropy and a
+telescoping potential), and \texttt{KatzTao.four\_slope} gives an elementary
+counting proof of \(|\pi_{-1}(G)|^4\le N^7\) for \(R=\{0,1,2,\infty\}\).
+The deduction of Lemma~\ref{lem:rows} for \(\beta<2\), Lemma~\ref{lem:divisors},
 Proposition~\ref{prop:composite}, the asymptotic estimates, and
 Theorems~\ref{thm:global}--\ref{thm:reduction} themselves are not formalized.
 
